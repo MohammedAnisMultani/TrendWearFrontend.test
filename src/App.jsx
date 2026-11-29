@@ -14,6 +14,7 @@ import AboutUs from './Pages/AboutUs'
 import ContactUs from './Pages/ContactUs'
 import { lazy, Suspense } from 'react'
 import { Spin } from 'antd'
+import StylistChat from './Components/StylistChat.jsx'
 const AllCategoriesProductslazy = lazy(()=> import('./Pages/AllCategoriesProducts.jsx'))
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
         <Route path='/AboutUs' element={<AboutUs/>}/>
         <Route path='/ContactUs' element={<ContactUs/>}/>
       </Routes>
+      <StylistChat/>
     </BrowserRouter>
     </CartProvider>
 
