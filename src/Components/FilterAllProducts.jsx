@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 
+//filterComponent
+import { Checkbox, Select, Slider } from "antd";
+
 import '../Styles/FilterAllProducts.css'
 import axios from "axios"
 import Navbar from "./Navbar";
@@ -9,21 +12,32 @@ import { toast } from "react-toastify";
 const FilterAllProducts = () => {
     const[allProductData, setAllProductData] = useState([]);
     const[inputVal, setInputVal] = useState('')
-    const[asideCurrentStatus, setAsideCurrentStatus] = useState(0);
+    
+    //filterComponent
+    const[selectedCategories, setSelectedCategories] = useState([]);
+    const[sortBy, setSortBy] = useState("default")
+    const [priceRange, setPriceRange] = useState(null); // null = no price filter
+
+    // {Side Banner}
+    // const[asideCurrentStatus, setAsideCurrentStatus] = useState(0);
     const inputRef = useRef(null)
-//pagination state
+
+    //pagination state
     const [pageNumber, setPageNumber] = useState(1);
     const PAGE_SIZE = 12;
-//Skeleton Template
+
+    //Skeleton Template
     const [isLoadingFilterPage, setIsLoadingFilterPage] = useState(true)
 
-     const asideBanner = [
-    // {url : "/Images/mens-collection-aside-banner.png"},
-        {url : "/Images/women-collection-aside-banner1.png"},
-        {url : '/Images/kids-collection-aside-banner.png'},
-        {url : '/Images/accessories-collection-aside-banner.png'
-    }
-]
+
+    //{Side Banner}
+//      const asideBanner = [
+//     // {url : "/Images/mens-collection-aside-banner.png"},
+//         {url : "/Images/women-collection-aside-banner1.png"},
+//         {url : '/Images/kids-collection-aside-banner.png'},
+//         {url : '/Images/accessories-collection-aside-banner.png'
+//     }
+// ]
 
 const pageHandler = (value) => {
     setPageNumber(value)
@@ -55,12 +69,22 @@ const pageHandler = (value) => {
         fetchingFn()
     },[])
 
-    const filteredData = allProductData.filter(item => {
-            // console.log(item.name)
-        return(
-            item.name.toLowerCase().includes(inputVal)
-        )
-        
+  
+    //filterComponent
+    const categories = [...new Set(allProductData.map((item) => item.category))];
+    const prices = allProductData.map((item) => Number(item.price) || 0);
+    const maxPrice = prices.length ? Math.max(...prices) : 0;
+    const [minSel, maxSel] = priceRange ?? [0, maxPrice]; 
+
+    const filterData = allProductData
+    .filter((item) => item.name.toLowerCase().includes(inputVal.toLowerCase()))
+    .filter((item) => selectedCategories.length == 0 || selectedCategories.includes(item.category))
+    .filter((item) => Number(item.price) >= minSel && Number(item.price) <= maxSel)
+    .sort((a,b) => {
+        if(sortBy == 'low') return Number(a.price) - Number(b.price)
+        if(sortBy == 'high') return Number(b.price) - Number(a.price)
+        if(sortBy == 'name') return a.name.localeCompare(b.name)
+        return 0;
     })
 
 //Skeleton Template 
@@ -85,25 +109,75 @@ const FilterProductSkeleton = () => (
 );
 
     //pagination code
-    const totalPages = Math.ceil(filteredData.length/PAGE_SIZE);
+    const totalPages = Math.ceil(filterData.length/PAGE_SIZE);
     // console.log(totalPages)
-    const currentPage = filteredData.slice((pageNumber-1)*PAGE_SIZE,pageNumber*PAGE_SIZE);
+    const currentPage = filterData.slice((pageNumber-1)*PAGE_SIZE,pageNumber*PAGE_SIZE);
 
 
-    useEffect(()=>{
-        inputRef.current.focus()
-    },[])
+  useEffect(()=>{
+    inputRef.current.focus()
+},[])
 
+useEffect(()=>{
+    setPageNumber(1)
+},[inputVal, selectedCategories, sortBy, priceRange])
 
+    //{Side Banner}
+    // useEffect(()=>{
+    //      const asideBannerTimer = setTimeout(()=>{
+    //        setAsideCurrentStatus((prev) => (prev >= 2 ? 0 : prev+1))
+    //     },5000)
 
-    useEffect(()=>{
-         const asideBannerTimer = setTimeout(()=>{
-           setAsideCurrentStatus((prev) => (prev >= 2 ? 0 : prev+1))
-        },5000)
+    //     return () => clearInterval(asideBannerTimer)
+    // },[asideCurrentStatus])
 
-        return () => clearInterval(asideBannerTimer)
-    },[asideCurrentStatus])
+const filterPanel = (
+  <div className="bg-white rounded-xl shadow p-4 flex flex-col gap-5">
+    <h2 className="text-lg !font-bold !mb-0">Filters</h2>
 
+    <div>
+      <h3 className="text-sm !font-bold">Category</h3>
+      <Checkbox.Group
+        style={{ display: "flex", flexDirection: "column", gap: 4 }}
+        options={categories.map((c) => ({
+          label: c.charAt(0).toUpperCase() + c.slice(1),
+          value: c,
+        }))}
+        value={selectedCategories}
+        onChange={setSelectedCategories}
+      />
+    </div>
+
+    <div>
+      <h3 className="text-sm !font-bold">Price: {minSel} – {maxSel}</h3>
+      <Slider range min={0} max={maxPrice} value={[minSel, maxSel]} onChange={setPriceRange} />
+    </div>
+
+    <div>
+      <h3 className="text-sm !font-bold">Sort by</h3>
+      <Select
+        value={sortBy}
+        onChange={setSortBy}
+        style={{ width: "100%" }}
+        options={[
+          { value: "default", label: "Featured" },
+          { value: "low", label: "Price: Low to High" },
+          { value: "high", label: "Price: High to Low" },
+          { value: "name", label: "Name: A to Z" },
+        ]}
+      />
+    </div>
+
+    <button
+      className="text-sm underline text-left"
+      onClick={() => { setSelectedCategories([]); setSortBy("default"); setPriceRange(null); }}
+    >
+      Clear filters
+    </button>
+
+    <p className="text-sm text-gray-500 !mb-0">{filterData.length} products found</p>
+  </div>
+);
 
     return(
         <>
@@ -138,10 +212,20 @@ const FilterProductSkeleton = () => (
     </section>
         
       <section className=" flex mt-8 justify-between">
-             <aside className="flex flex-col mt-4 m-4 !h-200 ">
+            
+            {/* New Code */}
+            <aside className="flex flex-col mt-4 m-4 w-72 shrink-0">
+            <h1 className="bg-gray-300 p-2 text-center !font-bold text-xl">Get 20% 0ff on your first order</h1>
+            <div className="mt-4">{filterPanel}</div>
+            </aside>
+            
+             {/*old code  */}
+             {/* <aside className="flex flex-col mt-4 m-4 !h-200 ">
                 <h1 className="bg-gray-300 p-2 text-center !font-bold text-xl ">Get 20% 0ff on your first order</h1>
             <img className="w-110" src={asideBanner[asideCurrentStatus].url}  alt="Image Not Found"  />
-           </aside>
+           </aside> */}
+
+
             <div className="grid grid-cols-4 bg-gray-300 p-2 ">
                  {
                     isLoadingFilterPage ? 
