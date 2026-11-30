@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import '../Styles/About.css'
+import { img } from '../lib/img'
 
 const About = () => {
     return(
@@ -10,7 +11,7 @@ const About = () => {
            <section className='!flex !flex-col md:!flex-row !justify-between gap-8 md:gap-0 text-green-50 p-6 md:p-10 bg-green-950'>
              <section className=''>
                 <div>
-                    <img className='w-48 md:w-90 pb-5 pt-5' src="\Images\trendzwear-logo-updated.png" alt="" />
+                    <img className='w-48 md:w-90 pb-5 pt-5' src={img('trendzwear-logo-updated', 400)} alt="" />
                 </div>
                 <div>
                      <p className='w-full md:w-100 text-justify text-sm'>TrendWear is your go‑to destination for stylish clothing that fits every lifestyle. We bring together the latest fashion trends for men, women, and kids, offering a wide range of outfits from casual essentials to statement pieces

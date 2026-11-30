@@ -4,6 +4,8 @@ import axios from "axios";
 import { data, Link } from "react-router-dom";
 import "../Styles/CartPage.css";
 import { toast } from "react-toastify";
+import { API_URL } from "../lib/api";
+import { img } from "../lib/img";
 const CartPage = () => {
   const { cart, setCart } = useContext(CartContext);
   const [removingId, setRemovingId] = useState(null);
@@ -20,7 +22,7 @@ const CartPage = () => {
     console.log(id);
     try {
       const res = await axios.delete(
-        `https://trend-wear-test-z9so.vercel.app/Cart/${id}`,
+        `${API_URL}/Cart/${id}`,
         { withCredentials: true },
       );
       console.log(res.data);
@@ -42,7 +44,7 @@ const CartPage = () => {
     try {
       
       let updatedQuantity = await axios.put(
-        `https://trend-wear-test-z9so.vercel.app/Cart/updateQuantity/${id}`,
+        `${API_URL}/Cart/updateQuantity/${id}`,
         { action },
         { withCredentials: true },
       );
@@ -96,7 +98,7 @@ const CartPage = () => {
     const currency = "INR";
     const receiptId = `receipt_id${Date.now()}`;
 
-    const res = await fetch("https://trend-wear-test-z9so.vercel.app/order", {
+    const res = await fetch(`${API_URL}/order`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ amount, currency, receipt: receiptId }),
@@ -112,7 +114,7 @@ const CartPage = () => {
         currency,
         name: "TrendzWear",
         description: "Test Transaction",
-        image: "public\Images\trendzWear1.png",
+        image: img('trendzWear1'),
         order_id: order.id,
         handler: async function (res) {
           toast.success("Transaction Successful");
@@ -185,7 +187,7 @@ const CartPage = () => {
       setIsLoadingCartProduct(true); //for skeleton template
       try {
         const res = await axios.get(
-          "https://trend-wear-test-z9so.vercel.app/Cart",
+          `${API_URL}/Cart`,
           { withCredentials: true },
         );
         console.log(res.status);
@@ -238,7 +240,7 @@ const CartPage = () => {
                     <div className="flex">
                       <img
                         className="w-30 h-30 rounded-xl shadow-2xl"
-                        src={item.image}
+                        src={img(item.image)}
                         alt=""
                       />
 

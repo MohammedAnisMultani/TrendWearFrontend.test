@@ -2,8 +2,9 @@ import { useContext, useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { CartContext } from "./CartContext";
+import { API_URL } from "../lib/api";
 
-const API = "https://trend-wear-test-z9so.vercel.app";
+const API = API_URL;
 
 const StylistChat = () => {
   const { AddToCart } = useContext(CartContext);

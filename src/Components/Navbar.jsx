@@ -3,6 +3,7 @@ import '../Styles/Navbar.css'
 import { Link, useNavigate } from 'react-router-dom';
 import { Badge } from 'antd';
 import { CartContext } from './CartContext';
+import { img } from '../lib/img';
 
 const Navbar = () => {
 
@@ -31,7 +32,7 @@ return(
     <>
     <section id="nav-container-main" className='!bg-green-900' >
         <div id="nav-left-logo">
-            <img className='pl-4 w-55 !h-10 ' src="/Images/trendzwear-logo-updated.png" alt="" />
+            <img className='pl-4 w-55 !h-10 ' src={img('trendzwear-logo-updated')} alt="" />
         </div>
         <div className='' id="nav-center-search">
             <input className='bg-white p-4' onClick={()=>navigate('/filterAllProducts')} type="text" placeholder='search...'/>

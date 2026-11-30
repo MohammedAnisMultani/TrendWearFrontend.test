@@ -1,5 +1,6 @@
 import React from 'react'
 import '../Styles/Hero.css'
+import { img } from '../lib/img'
 const Hero = () => {
   return (
     // <div className='hero-outer-container'>
@@ -16,7 +17,7 @@ const Hero = () => {
 
     <>
     <div>
-        <img className='mb-3' src="\Images\treadwear-coverpage.png" alt="" />
+        <img className='mb-3' src={img('treadwear-coverpage.png')} alt="" />
     </div>
     </>
   )

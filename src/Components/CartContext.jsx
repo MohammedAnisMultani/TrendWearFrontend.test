@@ -1,6 +1,7 @@
 import axios from "axios";
 import { createContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { API_URL } from "../lib/api";
 
 export const CartContext = createContext()
 
@@ -9,7 +10,7 @@ export const CartProvider = ({children}) => {
 
 //for Badge icon:
     useEffect(() => {
-  axios.get('https://trend-wear-test-z9so.vercel.app/Cart', { withCredentials: true })
+  axios.get(`${API_URL}/Cart`, { withCredentials: true })
     .then(res => setCart(Array.isArray(res.data) ? res.data : []))
     .catch(() => {}); // not logged in: ignore
 }, []);
@@ -18,7 +19,7 @@ export const CartProvider = ({children}) => {
       
     
     try {
-        const data = await axios.post('https://trend-wear-test-z9so.vercel.app/Cart', product, {withCredentials:true})
+        const data = await axios.post(`${API_URL}/Cart`, product, {withCredentials:true})
         setCart(prev=>[...prev, data.data]) 
         // alert("Product Added to cart")
         toast.success("Product added to Cart")

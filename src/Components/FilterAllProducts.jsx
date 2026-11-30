@@ -8,6 +8,8 @@ import axios from "axios"
 import Navbar from "./Navbar";
 import About from "./About";
 import { toast } from "react-toastify";
+import { API_URL } from "../lib/api";
+import { img } from "../lib/img";
 
 const FilterAllProducts = () => {
     const[allProductData, setAllProductData] = useState([]);
@@ -47,7 +49,7 @@ const pageHandler = (value) => {
         const fetchingFn = async() =>{
             setIsLoadingFilterPage(true)
            try {
-            const res = await axios('https://trend-wear-test-z9so.vercel.app/filterItem',{withCredentials:true})
+            const res = await axios(`${API_URL}/filterItem`,{withCredentials:true})
             console.log(res.data)
            setAllProductData(res.data)
            } catch (error) {
@@ -187,7 +189,7 @@ const filterPanel = (
 
     <section className="flex justify-between items-center p-2 pl-8 pr-8 bg-green-900">
         <div className="filterPage-img-logo-container">
-            <img className="filterPage-img-logo" src="./Images/trendzwear-logo-updated.png" alt="" />
+            <img className="filterPage-img-logo" src={img('trendzwear-logo-updated')} alt="" />
         </div>
         <div>
             <input className="filterPage-inp bg-green-50 rounded-l-xl focus:outline-none" onChange={(e)=>{setInputVal(e.target.value)}} value={inputVal} ref={inputRef} type="text" name="" id="" />    
@@ -235,7 +237,7 @@ const filterPanel = (
                 return(
                     <div className="product-cards !bg-green-50 shadow-2xl !border-none" key={index}> 
                         <div className="allP-img-container">
-                            <img className="category-image" src={item.image} alt="" />
+                            <img className="category-image" src={img(item.image)} alt="" />
                         </div>
                        <div className="allP-detail-container"> 
                         <h3 className="allP-name text-black !font-bold">{item.name}</h3>

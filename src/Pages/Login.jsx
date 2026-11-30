@@ -3,6 +3,8 @@ import "../Styles/Login.css";
 import { useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { API_URL } from "../lib/api";
+import { img } from "../lib/img";
 
 const Login = () => {
   const [usernameOrEmail, setUsernameOrEmail] = useState("");
@@ -17,7 +19,7 @@ const Login = () => {
     setIsLoadingLoginBtn(true);
     try {
       let res = await axios.post(
-        "https://trend-wear-test-z9so.vercel.app/login-form",
+        `${API_URL}/login-form`,
         { usernameOrEmail, password },
         { withCredentials: true },
       );
@@ -45,7 +47,7 @@ const Login = () => {
           <div className="login-img-container !flex justify-center">
             <img
               className="login-img md:rounded-2xl rounded-t-2xl"
-              src="./Images/login.png"
+              src={img('login')}
               alt=""
             />
           </div>
