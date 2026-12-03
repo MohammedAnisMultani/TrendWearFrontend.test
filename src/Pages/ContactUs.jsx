@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import '../Styles/ContactUs.css'
 import axios from 'axios'
+import { API_URL } from '../lib/api'
 
 const ContactUs = () => {
 
@@ -15,7 +16,7 @@ const ContactUs = () => {
         console.log(formData) 
 
         try {
-           let res = await axios.post('https://trend-wear-test-z9so.vercel.app/contactus',formData)
+           let res = await axios.post(`${API_URL}/contactus`,formData)
             console.log(res.data)
         } catch (error) {
             console.log(error, 'error')

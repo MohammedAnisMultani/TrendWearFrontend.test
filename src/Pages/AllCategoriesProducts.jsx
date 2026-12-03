@@ -6,6 +6,8 @@ import axios from "axios";
 import "../Styles/AllCategoriesProducts.css";
 import { CartContext } from "../Components/CartContext";
 import { toast } from "react-toastify";
+import { API_URL } from "../lib/api";
+import { img } from "../lib/img";
 
 const AllCategoriesProducts = () => {
   const { category } = useParams();
@@ -27,10 +29,10 @@ const AllCategoriesProducts = () => {
   };
 
   const asideBanner = [
-    { url: "/Images/mens-collection-aside-banner.png" },
-    { url: "/Images/women-collection-aside-banner1.png" },
-    { url: "/Images/kids-collection-aside-banner.png" },
-    { url: "/Images/accessories-collection-aside-banner.png" },
+    { url: img('mens-collection-aside-banner') },
+    { url: img('women-collection-aside-banner1') },
+    { url: img('kids-collection-aside-banner') },
+    { url: img('accessories-collection-aside-banner') },
   ];
 
   // _________________
@@ -58,7 +60,7 @@ const AllCategoriesProducts = () => {
     const fetchProductFun = async () => {
       setIsLoading(true)
       await axios(
-        `https://trend-wear-test-z9so.vercel.app/api/product/${category}`,
+        `${API_URL}/api/product/${category}`,
         { withCredentials: true },
       )
         .then((res) => {
@@ -134,9 +136,9 @@ const AllCategoriesProducts = () => {
                   <img
                     className="w-60 h-50 pb-2 rounded-2xl"
                     src={
-                      !item.image
-                        ? "/Images/srk-men-collection-image.jpg"
-                        : item.image
+                      !img(item.image)
+                        ? img('srk-men-collection-image')
+                        : img(item.image)
                     }
                     alt="Image Not Found"
                   />

@@ -3,6 +3,8 @@ import "../Styles/Register.css";
 import { useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { API_URL } from "../lib/api";
+import { img } from "../lib/img";
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -49,7 +51,7 @@ const Register = () => {
     setIsLoadingRegisterBtn(true);
     try {
       let res = await axios.post(
-        "https://trend-wear-test-z9so.vercel.app/register-form",
+        `${API_URL}/register-form`,
         formData,
         { withCredentials: true },
       );
@@ -73,7 +75,7 @@ const Register = () => {
           <div>
             <img
               className="rounded-xl register-img"
-              src="./Images/register1.png"
+              src={img('register1')}
               alt=""
             />
           </div>
