@@ -5,8 +5,8 @@ const Hero = () => {
   return (
   
     <>
-    <div>
-        <img className='mb-3' src={img('treadwear-coverpage.png')} alt="" />
+    <div className='mx-6 sm:mx-auto mt-10 max-w-7xl' >
+        <img className='mb-3 rounded-4xl shadow-2xl' src={img('treadwear-coverpage.png')} alt="" />
     </div>
     </>
   )
