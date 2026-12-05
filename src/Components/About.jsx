@@ -5,10 +5,10 @@ import { img } from '../lib/img'
 const About = () => {
     return(
         <>
-            <footer className='About'>
+            <footer className='About '>
 
             {/* tailwindcss  */}
-           <section className='!flex !flex-col md:!flex-row !justify-between gap-8 md:gap-0 text-green-50 p-6 md:p-10 bg-green-950'>
+           <section className='!flex !flex-col  rounded-t-4xl md:!flex-row !justify-between gap-8 md:gap-0 text-green-50 p-6 md:p-10 bg-green-950'>
              <section className=''>
                 <div>
                     <img className='w-48 md:w-90 pb-5 pt-5' src={img('trendzwear-logo-updated', 400)} alt="" />

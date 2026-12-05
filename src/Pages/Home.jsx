@@ -5,6 +5,7 @@ import Hero from "../Components/Hero"
 // import Filter from "../Components/Filter"
 import Navbar from "../Components/Navbar"
 import Slider from "../Components/Slider"
+import StylistSection from "../Components/StylistSection"
 import TrustStrip from "../Components/TrustStrip"
 
 const Home = () => {
@@ -15,11 +16,12 @@ return(
     <Navbar/>
     <Hero/>
     <TrustStrip/>
-    <div>  
+    {/* <div>  
         <Slider/>
-    </div>
+    </div> */}
     {/* <Category/> */}
     <Collections/>
+    <StylistSection/>
     <About/>
     </>
 )

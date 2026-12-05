@@ -58,13 +58,15 @@ const StylistChat = () => {
   return (
     <>
       {!open && (
-        <button
+       <div className="text-white">
+         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-green-900 text-green-50 font-bold rounded-full px-4 py-3 shadow-xl hover:bg-green-800"
+          className="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-green-900  text-green-50 font-bold rounded-full px-4 py-3 shadow-xl hover:bg-green-800"
         >
-          <span className="material-symbols-outlined !text-xl">auto_awesome</span>
+          <span className="material-symbols-outlined !text-xl text-accent">auto_awesome</span>
           Stylist
         </button>
+       </div>
       )}
 
       {open && (
