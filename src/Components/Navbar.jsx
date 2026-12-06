@@ -120,7 +120,7 @@ e.preventDefault()
 
                 {/* Cart Icon */}
                 <Link to='/Cart'
-                className='flex border bg-forest px-4 text-white sm:px-5 h-12 gap-2 items-center rounded-full font-semibold'
+                className='flex border bg-forest px-4 text-white sm:px-5 h-12 gap-2 items-center rounded-full font-semibold transition hover:bg-gold active:scale-95'
                 >
                 <ShoppingBag size={20}/>
                 <span className='hidden sm:inline'>Cart</span>

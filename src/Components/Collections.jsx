@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { img } from '../lib/img'
+import {motion} from 'framer-motion'
 
 const tiles = [
   { to: '/men', label: 'Men', front: 'home.men.front.collection.png', back: 'home.men.collection.png' },
@@ -28,7 +29,14 @@ const Collections = () => {
       {/* Tiles: phone pe 2, laptop pe 4 */}
       <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
         {tiles.map((t) => (
-          <Link
+         <motion.div
+         initial={{opacity:0, y:50}}
+         whileInView={{opacity:1, y:0}}
+         viewport={{once:false, amount:0.2}}
+         transition={{duration:1    }}
+
+         >
+             <Link
             key={t.to}
             to={t.to}
             className="group relative block aspect-square [perspective:1000px]"
@@ -57,6 +65,7 @@ const Collections = () => {
               </span>
             </span>
           </Link>
+         </motion.div>
         ))}
       </div>
     </section>

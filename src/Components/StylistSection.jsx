@@ -36,7 +36,7 @@ const StylistSection = () => {
           <button
             type="button"
             onClick={openStylist}
-            className="mt-8 flex h-12 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white hover:bg-forest-soft"
+            className="mt-8 flex h-12 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white hover:bg-forest-soft transition hover:-translate-y-1 active:scale-95"
           >
             <Sparkles size={18} className="text-accent" />
             Try the stylist
